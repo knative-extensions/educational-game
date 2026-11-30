@@ -1,0 +1,46 @@
+name: Godot project check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.3-stable
+
+jobs:
+  check:
+    name: Load all scripts and scenes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
+
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          base=https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}
+          zip=Godot_v${GODOT_VERSION}_linux.x86_64.zip
+          curl -fsSLO "$base/$zip"
+          curl -fsSLO "$base/SHA512-SUMS.txt"
+          grep " $zip\$" SHA512-SUMS.txt | sha512sum -c -
+          unzip -q "$zip"
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" godot
+          rm "$zip" SHA512-SUMS.txt
+
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import
+
+      - name: Check scripts and scenes
+        run: ~/godot/godot --headless --path . -s res://ci/check_project.gd
