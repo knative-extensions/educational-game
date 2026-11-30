@@ -13,12 +13,12 @@ var olderlevels = true
 var brokerpos: Vector2
 
 func initialise():
-	self.selected
+	self.selected = null
 	self.events = []
 	self.destination = []
 	self.conveyer = []
 	self.conveyerInd = 0
-	self.dragging
+	self.dragging = null
 	self.sendingEnd = false
 	self.can_send = false
 	self.started = false
@@ -44,7 +44,11 @@ func _process(delta: float) -> void:
 	pass
 
 func create_conveyor():
-
+	# Every conveyor of the level is already in use: ignore the extra click
+	# instead of indexing past the end of the conveyor list.
+	if conveyerInd >= conveyer.size():
+		print("No more conveyors available (max ", conveyer.size(), ")")
+		return
 	conveyer[conveyerInd].set_point_position(0, selected.get_global_position())
 	conveyer[conveyerInd].set_point_position(1, destination[conveyerInd])
 	AudioManager.play_construction()
