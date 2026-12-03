@@ -1,21 +1,113 @@
-[gd_scene load_steps=5 format=3 uid="uid://dkma5qeckpdwa"]
+[gd_scene load_steps=13 format=3 uid="uid://dkma5qeckpdwa"]
 
 [ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_wur5c"]
-[ext_resource type="Texture2D" uid="uid://cht6baxtlwur1" path="res://Kuack/frame 11.png" id="2_ypx7w"]
+[ext_resource type="Texture2D" uid="uid://crnoioefqib4d" path="res://Kuack/Frame 10.png" id="2_ypx7w"]
+[ext_resource type="Script" path="res://Scripts/menu_background.gd" id="3_bg"]
+[ext_resource type="FontFile" uid="uid://btxwuo5y3bcni" path="res://Fonts/Sigmar-Regular.ttf" id="4_font"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmg1c"]
-bg_color = Color(0.160784, 0.501961, 0.72549, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.956863, 0.972549, 0.988235, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.2)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_hover"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.85098, 0.92549, 0.976471, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_pressed"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.74902, 0.878431, 0.94902, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.0784314, 0.211765, 0.352941, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.552941, 0.733333, 0.870588, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary_hover"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.121569, 0.309804, 0.509804, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.74902, 0.878431, 0.94902, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary_disabled"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.0784314, 0.211765, 0.352941, 0.45)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.552941, 0.733333, 0.870588, 0.35)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.74902, 0.878431, 0.94902, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3sdr1"]
-bg_color = Color(0.203922, 0.596078, 0.858824, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="Theme" id="Theme_menu"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 22
+Button/styles/disabled = SubResource("StyleBoxFlat_secondary_disabled")
+Button/styles/focus = SubResource("StyleBoxFlat_focus")
+Button/styles/hover = SubResource("StyleBoxFlat_secondary_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_secondary")
+Button/styles/pressed = SubResource("StyleBoxFlat_secondary_hover")
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -24,112 +116,106 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+theme = SubResource("Theme_menu")
 script = ExtResource("1_wur5c")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="Background" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.815029, 0.90622, 0.970514, 1)
+mouse_filter = 2
+script = ExtResource("3_bg")
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="ColorRect"]
+[node name="Particles" type="CPUParticles2D" parent="."]
 position = Vector2(576, 680)
-amount = 100
-lifetime = 5.0
+amount = 60
+lifetime = 8.0
+preprocess = 8.0
 emission_shape = 3
 emission_rect_extents = Vector2(600, 10)
 direction = Vector2(0, -1)
-spread = 20.0
-gravity = Vector2(0, -50)
-initial_velocity_min = 100.0
-initial_velocity_max = 100.0
-scale_amount_min = 5.0
-scale_amount_max = 5.0
-color = Color(0.160784, 0.501961, 0.72549, 1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.85098, 0.937255, 1, 0.35)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="Kuack" type="Sprite2D" parent="."]
+position = Vector2(904, 330)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_ypx7w")
+
+[node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 4
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -200.0
-offset_right = 150.0
-offset_bottom = 200.0
-grow_horizontal = 2
+offset_left = 96.0
+offset_top = -232.0
+offset_right = 616.0
+offset_bottom = 232.0
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 95)
+[node name="Title" type="Label" parent="Content"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.376471, 0.321569, 0.815686, 1)
-theme_override_colors/font_shadow_color = Color(0.964712, 0.966903, 0.996199, 1)
-theme_override_colors/font_outline_color = Color(0.27572, 0.294126, 0.487245, 1)
-theme_override_constants/line_spacing = -24
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 1
-theme_override_font_sizes/font_size = 48
-text = "KNATIVE "
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.0392157, 0.12549, 0.231373, 0.6)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 72
+text = "Knative"
 
-[node name="Label" type="Label" parent="VBoxContainer/Label"]
-layout_mode = 0
-offset_left = 28.0
-offset_top = 53.0
-offset_right = 278.0
-offset_bottom = 81.0
-theme_override_colors/font_color = Color(0.894129, 0.872763, 0.954355, 1)
-theme_override_colors/font_shadow_color = Color(0.376471, 0.321569, 0.815686, 1)
-theme_override_colors/font_outline_color = Color(0.319585, 0.397045, 0.939566, 1)
-theme_override_constants/line_spacing = 3
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 1
-theme_override_constants/shadow_outline_size = 0
-theme_override_font_sizes/font_size = 20
+[node name="Subtitle" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74902, 0.878431, 0.94902, 1)
+theme_override_font_sizes/font_size = 28
 text = "Event-Driven Architecture"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="StartButton" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(250, 60)
+[node name="Tagline" type="Label" parent="Content"]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_font_sizes/font_size = 18
+text = "Learn how events flow through brokers, filters and sinks, one level at a time."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Gap" type="Control" parent="Content"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 16
+
+[node name="StartButton" type="Button" parent="Content/Buttons"]
+custom_minimum_size = Vector2(264, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0784314, 0.211765, 0.352941, 1)
+theme_override_colors/font_focus_color = Color(0.0784314, 0.211765, 0.352941, 1)
+theme_override_colors/font_hover_color = Color(0.0784314, 0.211765, 0.352941, 1)
+theme_override_colors/font_pressed_color = Color(0.0784314, 0.211765, 0.352941, 1)
 theme_override_font_sizes/font_size = 24
-theme_override_styles/hover = SubResource("StyleBoxFlat_dmg1c")
-theme_override_styles/normal = SubResource("StyleBoxFlat_3sdr1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_primary_pressed")
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary")
 text = "Start Game"
 
-[node name="SettingsButton" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(250, 60)
+[node name="SettingsButton" type="Button" parent="Content/Buttons"]
+custom_minimum_size = Vector2(264, 56)
 layout_mode = 2
-theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/hover = SubResource("StyleBoxFlat_dmg1c")
-theme_override_styles/normal = SubResource("StyleBoxFlat_3sdr1")
 text = "Settings"
 
-[node name="QuitButton" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(250, 60)
+[node name="QuitButton" type="Button" parent="Content/Buttons"]
+custom_minimum_size = Vector2(264, 56)
 layout_mode = 2
-theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/hover = SubResource("StyleBoxFlat_dmg1c")
-theme_override_styles/normal = SubResource("StyleBoxFlat_3sdr1")
 text = "Quit"
-
-[node name="Frame11" type="Sprite2D" parent="."]
-position = Vector2(149, 512)
-scale = Vector2(0.3, 0.302094)
-texture = ExtResource("2_ypx7w")
