@@ -118,7 +118,7 @@ theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/hover = SubResource("StyleBoxFlat_dmg1c")
 theme_override_styles/normal = SubResource("StyleBoxFlat_3sdr1")
-text = "⚙️Settings"
+text = "Settings"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(250, 60)
@@ -127,9 +127,9 @@ theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/hover = SubResource("StyleBoxFlat_dmg1c")
 theme_override_styles/normal = SubResource("StyleBoxFlat_3sdr1")
-text = "Quit❌"
+text = "Quit"
 
 [node name="Frame11" type="Sprite2D" parent="."]
-position = Vector2(237.44, 500)
+position = Vector2(149, 512)
 scale = Vector2(0.3, 0.302094)
 texture = ExtResource("2_ypx7w")
