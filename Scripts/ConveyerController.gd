@@ -53,6 +53,10 @@ func create_conveyor():
 func send_event():
 	print("sending events!")
 	self.started = true
+	# The level this send belongs to. If the player moves on to the next level
+	# or restarts while events are still moving, this send must stop, or it
+	# would end the new level on its own.
+	var level_scene = get_tree().current_scene
 	if conveyerInd!=0:
 		for n in events.size():
 			events[n].sending = true
@@ -60,5 +64,7 @@ func send_event():
 			tween.tween_property(events[n], "position", destination[n%conveyerInd], 2).set_trans(tween.TRANS_LINEAR)
 			if n%conveyerInd==conveyerInd-1:
 				await tween.finished
+				if get_tree().current_scene != level_scene:
+					return
 	if olderlevels or ConveyerController.conveyerInd<ConveyerController.conveyer.size():
 		Level.next_level()
